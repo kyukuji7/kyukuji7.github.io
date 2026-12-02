@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kyukuji7 ports: game PC yang bisa dimainkan di Android</title>
-<meta name="description" content="Game PC indie yang sudah dipindah ke Android. Download APK atau main langsung di browser.">
+<title>kyukuji7 ports: PC indie games playable on Android</title>
+<meta name="description" content="Indie PC games ported to Android. Download the APK or play directly in your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
   <header>
     <p class="site"><b>kyukuji7</b> ports</p>
-    <h1>Game PC yang sudah bisa dimainkan di Android.</h1>
-    <p class="lead">Semua game di sini gratis. Download APK-nya, atau langsung main lewat browser tanpa install.</p>
+    <h1>PC games ported for Android.</h1>
+    <p class="lead">All games here are free. Download the APK, or play directly in your browser without installing.</p>
   </header>
 
   <div class="tools">
     <div class="filters" id="filters">
-      <button type="button" data-f="all" aria-pressed="true">Semua</button>
+      <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="android" aria-pressed="false">Android</button>
       <button type="button" data-f="web" aria-pressed="false">Browser</button>
     </div>
     <div class="search">
-      <input type="search" id="q" placeholder="Cari judul atau pembuat" aria-label="Cari game">
+      <input type="search" id="q" placeholder="Search title or creator" aria-label="Search games">
     </div>
   </div>
   <p class="count" id="count"></p>
@@ -32,21 +32,21 @@
   <div class="wrap">
     <div id="list"></div>
     <div class="empty" id="empty">
-      <strong>Tidak ada game yang cocok.</strong>
-      Coba kata lain, atau pilih Semua.
+      <strong>No matching games found.</strong>
+      Try another keyword, or select All.
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Semua game adalah karya pembuat aslinya. Setiap game ditautkan ke halaman resminya supaya kamu bisa mendukung mereka.</p>
+    <p>All games belong to their original creators. Every title links to its official page so you can support them.</p>
   </div>
 </footer>
 
 <script src="games.js"></script>
 <script>
-const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const list = document.getElementById("list");
 const empty = document.getElementById("empty");
 const count = document.getElementById("count");
@@ -54,21 +54,21 @@ const q = document.getElementById("q");
 let filter = "all";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmtDate = d => { const [y, m] = d.split("-"); return BULAN[+m - 1] + " " + y; };
+const fmtDate = d => { const [y, m] = d.split("-"); return MONTHS[+m - 1] + " " + y; };
 const hue = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 
 function card(g) {
   const url = "games/" + encodeURIComponent(g.slug) + ".html";
   const img = g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-  const plat = [g.platforms.includes("android") && "Android", g.platforms.includes("web") && "Browser"].filter(Boolean).join(" dan ");
+  const plat = [g.platforms.includes("android") && "Android", g.platforms.includes("web") && "Browser"].filter(Boolean).join(" and ");
   return `<article class="game">
     <a class="thumb" href="${url}" tabindex="-1" aria-hidden="true" style="background:hsl(${hue(g.title)} 38% 34%)"><span>${esc(g.title[0].toUpperCase())}</span>${img}</a>
     <div>
       <h2><a href="${url}">${esc(g.title)}</a></h2>
-      <p class="by">oleh ${esc(g.creator)}</p>
+      <p class="by">by ${esc(g.creator)}</p>
       <p class="desc">${esc(g.desc)}</p>
       <div class="meta"><span>${plat}</span><span>${esc(g.engine)}</span><span>${fmtDate(g.date)}</span></div>
-      <div class="btns"><a class="btn main" href="${url}">Lihat detail dan download</a></div>
+      <div class="btns"><a class="btn main" href="${url}">View details and download</a></div>
     </div>
   </article>`;
 }
@@ -81,7 +81,7 @@ function render() {
     .sort((a, b) => b.date.localeCompare(a.date));
   list.innerHTML = shown.map(card).join("");
   empty.style.display = shown.length ? "none" : "block";
-  count.textContent = shown.length + " game";
+  count.textContent = shown.length + (shown.length === 1 ? " game" : " games");
 }
 
 document.getElementById("filters").addEventListener("click", e => {
