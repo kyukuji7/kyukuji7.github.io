@@ -16,7 +16,7 @@ const GAMES = [
     creator: "ChiltonShawn",
     desc: "",
     engine: "Godot 4",
-    date: "2026-",
+    date: "2026-02",
     size: "63.65 MB",
     platforms: ["android"],
     cover: "https://cdn.phototourl.com/member/2026-12-02-341d896d-ff9f-4afd-823d-28e07f592638.png"
