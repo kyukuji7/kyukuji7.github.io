@@ -20,5 +20,16 @@ const GAMES = [
     size: "63.65 MB",
     platforms: ["android"],
     cover: "https://cdn.phototourl.com/member/2026-12-02-341d896d-ff9f-4afd-823d-28e07f592638.png"
+},
+{
+    slug: "Sachikos Theory of Happiness",
+    title: "Sachikos Theory of Happiness",
+    creator: "HoneyJam",
+    desc: "18+",
+    engine: "Godot 4",
+    date: "2026-11",
+    size: "111.71 MB",
+    platforms: ["android"],
+    cover: "https://cdn.phototourl.com/member/2026-12-03-b5ba69ac-edfc-42c2-abb3-31c0fef20d41.png"
 }
 ];
