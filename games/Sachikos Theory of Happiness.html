@@ -12,6 +12,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="kyukuji" data-description="Support me on Buy me a coffee!" data-message="Support me" data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </head>
 <body>
 <div class="wrap">
@@ -34,8 +35,38 @@
 
   <!-- DOWNLOAD LINKS: fill in href with your direct file/web URLs -->
   <div class="btns">
-    <a class="btn main" href="https://sfl.gl/L406zOxK">Download APK (111.71 MB)</a>
+    <a class="btn main" href="https://www.mediafire.com/file/vqzumw35p0hqood/Sachikos_Theory_of_Happiness.apk/file">Download APK (111.71 MB)</a>
     <a class="btn" href="https://www.dlsite.com/maniax-touch/work/=/product_id/RJ01755201.html" target="_blank" rel="noopener noreferrer">download PC</a>
+    <!-- Tombol Pemicu Popup (Taruh tepat di sebelah tombol download PC) -->
+<button onclick="document.getElementById('kyuDonateModal').style.display='flex'" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #d1d5db; background: #ffffff; color: #111827; font-weight: 600; font-size: 14px; cursor: pointer;">
+  ♥ Support / Donate
+</button>
+
+<!-- Tampilan Popup Donasi -->
+<div id="kyuDonateModal" onclick="if(event.target===this)this.style.display='none'" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #ffffff; border-radius: 14px; max-width: 360px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25); font-family: system-ui, -apple-system, sans-serif; position: relative;">
+    
+    <!-- Tombol Silang Tutup -->
+    <button onclick="document.getElementById('kyuDonateModal').style.display='none'" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 20px; color: #6b7280; cursor: pointer;">&times;</button>
+    
+    <h3 style="margin: 0 0 8px; font-size: 18px; color: #111827;">Support Kyukuji7</h3>
+    <p style="margin: 0 0 18px; font-size: 13.5px; color: #4b5563; line-height: 1.5;">
+      Terima kasih sudah mengunduh! Dukunganmu membantu biaya porting dan translasi game berikutnya.
+    </p>
+
+    <!-- Tombol Patreon (Internasional) -->
+    <a href="https://www.patreon.com/Kyukuji7" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px; background: #e11d48; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
+      Support via Patreon (International)
+    </a>
+
+    <!-- Tombol Buy Me a Coffee (Tips Sekali Bayar) -->
+    <a href="https://buymeacoffee.com/kyukuji" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; box-sizing: border-box; padding: 11px; background: #f3f4f6; color: #111827; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid #e5e7eb;">
+      Buy Me a Coffee (One-Time Tip)
+    </a>
+
+  </div>
+</div>
+
   </div>
 
   <section>
