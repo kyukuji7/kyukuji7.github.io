@@ -7,7 +7,7 @@ const GAMES = [
     engine: "Godot 4",
     date: "2026-05",
     size: "41.5 MB",
-    platforms: ["android", "web"],
+    platforms: ["android"],
     cover: "https://cdn.phototourl.com/member/2026-12-02-be7ee83a-c351-4cd2-9219-78d4ee118b8e.png"
   },
   {
@@ -31,5 +31,16 @@ const GAMES = [
     size: "111.71 MB",
     platforms: ["android"],
     cover: "https://cdn.phototourl.com/member/2026-12-03-b5ba69ac-edfc-42c2-abb3-31c0fef20d41.png"
+},
+{
+    slug: "CyberShop",
+    title: "CyberShop",
+    creator: "Derawer74",
+    desc: "18+",
+    engine: "Godot 4",
+    date: "2026-03",
+    size: "165.20 MB",
+    platforms: ["android"],
+    cover: "https://cdn.phototourl.com/member/2026-12-04-94f18fad-39b2-45ff-b704-adf0b11cb6c7.png"
 }
 ];
